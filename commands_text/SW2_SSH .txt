@@ -1,0 +1,22 @@
+system-view
+sysname SW2
+interface Vlanif 1
+ ip address 192.168.10.11 24
+quit
+
+rsa local-key-pair create
+stelnet server enable
+
+stelnet server enable
+aaa
+ local-user admin password cipher admin123
+ local-user admin privilege level 15
+ local-user admin service-type ssh
+quit
+ssh user admin authentication-type password
+ssh user admin service-type stelnet
+
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+quit

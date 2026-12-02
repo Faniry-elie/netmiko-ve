@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Netmiko Virtual Environment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header id="hd">
+    <button class="hbtn" id="burger" aria-label="Menu">☰</button>
+    <div class="logo"><b>NETMIKO</b><span>Virtual Environment</span></div>
+    <div class="sp"></div>
+    <button class="hbtn" id="btn-add">＋ Ajouter un équipement</button>
+    <button class="hbtn pr" id="btn-bulk">⚡ Exécuter sur le groupe</button>
+    <span class="usr">admin@local</span>
+  </header>
+
+  <div id="main">
+    <aside id="tree">
+      <div class="ph">
+        <select id="view"><option>Équipements</option><option>Groupes</option></select>
+        <input id="search" placeholder="Rechercher…">
+      </div>
+      <div id="nodes"></div>
+    </aside>
+    <div id="scrim"></div>
+
+    <div id="right">
+      <section id="work">
+        <div id="bar">
+          <span id="ttl"></span>
+          <button class="btn" data-action="connect">▶ Connecter</button>
+          <button class="btn" data-action="backup">⇩ Sauvegarder</button>
+          <button class="btn" data-action="reboot">↻ Redémarrer</button>
+          <button class="btn pr" data-tab="cmd">&gt;_ Console</button>
+        </div>
+        <div id="body">
+          <nav id="menu"></nav>
+          <div id="content">
+            <div class="tab" id="t-sum"></div>
+            <div class="tab" id="t-cmd"></div>
+            <div class="tab" id="t-cfg"></div>
+            <div class="tab" id="t-if"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tasks">
+        <div class="tt"><div class="sel">Tâches</div><div class="tg" id="tg">▼</div></div>
+        <div id="tl">
+          <table><thead><tr>
+            <th>Début</th><th>Équipement</th><th>Description</th><th>Statut</th>
+          </tr></thead><tbody id="tb"></tbody></table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="ov"><div class="dlg" role="dialog" aria-modal="true">
+    <div class="ph">Ajouter un équipement</div>
+    <div class="in">
+      <label>Nom<input id="n-name"></label>
+      <label>IP<input id="n-ip"></label>
+      <label>Type<select id="n-type">
+        <option>cisco_ios</option><option>arista_eos</option>
+        <option>juniper_junos</option><option>mikrotik_routeros</option>
+        <option>huawei</option>
+      </select></label>
+      <label>Utilisateur<input id="n-user" value="admin"></label>
+      <label>Mot de passe<input id="n-pw" type="password"></label>
+    </div>
+    <div class="ft">
+      <button class="btn" id="dlg-cancel">Annuler</button>
+      <button class="btn pr" id="dlg-ok">Ajouter</button>
+    </div>
+  </div></div>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
