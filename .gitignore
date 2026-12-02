@@ -1,0 +1,91 @@
+# ─────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+.venv*/
+pip-wheel-metadata/
+
+# Packaging / distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Tests & couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ─────────────────────────────────────────────
+# Flask / runtime
+# ─────────────────────────────────────────────
+instance/
+*.log
+logs/
+flask_session/
+*.pid
+
+# ─────────────────────────────────────────────
+# Secrets & configuration locale
+# ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+*.secret
+
+# ─────────────────────────────────────────────
+# Données générées par l'application
+# ─────────────────────────────────────────────
+# Sauvegardes de configuration (générées par NetmikoService)
+backups/
+*.cfg
+!devices.example.yaml
+
+# Si vous décidez plus tard de ne PAS versionner l'inventaire réel :
+# (décommentez si devices.yaml contient des credentials)
+# devices.yaml
+
+# ─────────────────────────────────────────────
+# Frontend / build tools (si vous en ajoutez plus tard)
+# ─────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+.cache/
+*.min.js.map
+
+# ─────────────────────────────────────────────
+# Éditeurs & OS
+# ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─────────────────────────────────────────────
+# eNSP / simulation réseau
+# ─────────────────────────────────────────────
+# Fichiers de projet eNSP (si vous versionnez la topologie)
+*.topo
+*.bak
+~$*.xls*
