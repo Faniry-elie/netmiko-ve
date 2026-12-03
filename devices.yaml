@@ -1,34 +1,6 @@
 - cpu: 0
   device_type: huawei
   group: Siège
-  id: 8
-  ip: 192.168.10.10
-  mem: 0
-  model: —
-  name: SW1
-  password: admin123
-  port: 22
-  status: ok
-  uptime: —
-  username: admin
-  version: —
-- cpu: 0
-  device_type: huawei
-  group: Siège
-  id: 9
-  ip: 192.168.10.11
-  mem: 0
-  model: —
-  name: SW2
-  password: admin123
-  port: 22
-  status: ok
-  uptime: —
-  username: admin
-  version: —
-- cpu: 0
-  device_type: huawei
-  group: Siège
   id: 10
   ip: 192.168.10.11
   mem: 0
