@@ -69,3 +69,39 @@ export function skeletonRows(rows = 3, cols = 4) {
   }
   return html;
 }
+
+/* ─── Barre de progression dans un conteneur ──────────────── */
+/**
+ * @param {HTMLElement} container - où injecter la barre
+ * @param {Function} fn - async function
+ * @param {Object} [opts] - { message: string, global: bool }
+ */
+export async function withProgress(container, fn, opts = {}) {
+  const { message = "Chargement…", global = true } = opts;
+  if (!container) return withLoading(null, "", fn, opts);
+
+  const bar = document.createElement("div");
+  bar.className = "loader-bar";
+  bar.innerHTML = `<i></i>`;
+  
+  let msgEl = null;
+  if (message) {
+    msgEl = document.createElement("div");
+    msgEl.textContent = message;
+    msgEl.style.fontSize = "12px";
+    msgEl.style.color = "#666";
+    msgEl.style.margin = "4px 0";
+    container.prepend(msgEl);
+  }
+  container.prepend(bar);
+
+  if (global) globalProgress.start();
+
+  try {
+    return await fn();
+  } finally {
+    if (global) globalProgress.done();
+    if (msgEl) msgEl.remove();
+    bar.remove();
+  }
+}
