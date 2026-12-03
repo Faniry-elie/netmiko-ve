@@ -1,7 +1,5 @@
 // ui/loader.js — Système de chargement transversal
-// Expose : withLoading, withProgress, globalProgress, skeletonRows
 
-/* ─── Barre globale en haut de page ───────────────────────── */
 let pending = 0;
 let el = null;
 
@@ -13,6 +11,7 @@ function ensureEl() {
   return el;
 }
 
+// Contrôle de la barre globale en haut de page
 export const globalProgress = {
   start() {
     pending++;
@@ -33,13 +32,7 @@ export const globalProgress = {
   },
 };
 
-/* ─── Encapsule une promesse + état bouton ────────────────── */
-/**
- * @param {HTMLElement|null} button - bouton à mettre en état loading
- * @param {string} label - texte affiché pendant le chargement
- * @param {Function} fn - async function à exécuter
- * @param {Object} [opts] - { global: bool (défaut true) }
- */
+// Fonction pour mettre un bouton en état "chargement"
 export async function withLoading(button, label, fn, opts = {}) {
   const { global = true } = opts;
   const originalHtml = button ? button.innerHTML : null;
@@ -48,7 +41,7 @@ export async function withLoading(button, label, fn, opts = {}) {
   if (button) {
     button.classList.add("is-loading");
     button.disabled = true;
-    button.innerHTML = `${label}`;
+    button.innerHTML = label;
   }
   if (global) globalProgress.start();
 
@@ -64,51 +57,7 @@ export async function withLoading(button, label, fn, opts = {}) {
   }
 }
 
-/* ─── Barre de progression dans un conteneur ──────────────── */
-/**
- * @param {HTMLElement} container - où injecter la barre
- * @param {Function} fn - async function
- * @param {Object} [opts] - { message: string, global: bool }
- */
-export async function withProgress(container, fn, opts = {}) {
-  const { message = "Chargement…", global = true } = opts;
-  if (!container) return withLoading(null, "", fn, opts);
-
-  const bar = document.createElement("div");
-  bar.className = "loader-bar";
-  bar.innerHTML = `<i></i>`;
-  if (message) {
-    const msg = document.createElement("div");
-    msg.textContent = message;
-    msg.style.fontSize = "12px";
-    msg.style.color = "#666";
-    msg.style.margin = "4px 0";
-    bar.parentElement; // juste pour ne pas oublier
-    container.prepend(msg);
-    container.prepend(bar);
-    bar.dataset.hasMsg = "1";
-    bar._msgEl = msg;
-  } else {
-    container.prepend(bar);
-  }
-
-  if (global) globalProgress.start();
-
-  try {
-    return await fn();
-  } finally {
-    if (global) globalProgress.done();
-    if (bar._msgEl) bar._msgEl.remove();
-    bar.remove();
-  }
-}
-
-/* ─── Skeleton générique pour tableaux ────────────────────── */
-/**
- * @param {number} rows - nombre de lignes
- * @param {number} cols - nombre de colonnes
- * @returns {string} HTML
- */
+// Générateur de lignes grises pour les tableaux (skeleton)
 export function skeletonRows(rows = 3, cols = 4) {
   let html = "";
   for (let r = 0; r < rows; r++) {
