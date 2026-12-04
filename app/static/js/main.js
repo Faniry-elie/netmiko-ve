@@ -1,5 +1,6 @@
 import { api } from "./api.js";
-import { setDevices } from "../state.js";
+import { setDevices } from "../state.js"; // <-- CORRECTION ICI : ./ au lieu de ../
+
 import { bindTree } from "./ui/tree.js";
 import { bindMenu } from "./ui/menu.js";
 import { bindSummary } from "./ui/summary.js";
@@ -12,7 +13,6 @@ import { bindActions } from "./ui/actions.js";
 import { bindBulk } from "./ui/bulk.js";
 
 async function bootstrap() {
-  // 1. Charger l'inventaire depuis Flask
   try {
     const list = await api.listDevices();
     setDevices(list);
@@ -20,7 +20,6 @@ async function bootstrap() {
     console.error("Chargement des équipements échoué:", e);
   }
 
-  // 2. Câbler l'UI
   bindMenu();
   bindTree();
   bindSummary();

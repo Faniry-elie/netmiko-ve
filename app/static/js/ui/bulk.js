@@ -2,13 +2,31 @@ import { state } from "../../state.js";
 import { api } from "../api.js";
 
 export function bindBulk() {
-  document.getElementById("btn-bulk").addEventListener("click", async () => {
+  const btn = document.getElementById("btn-bulk");
+  if (!btn) return;
+
+  btn.addEventListener("click", async (e) => {
     const c = state.current;
     if (!c) return;
+
     const group = state.devices.filter((d) => d.group === c.group);
-    for (const d of group) {
-      try { await api.sendCommand(d.id, "show version"); }
-      catch { /* le backend loggue déjà l'échec */ }
+    if (!group.length) return;
+
+    const originalText = btn.innerHTML;
+    btn.classList.add("is-loading");
+    btn.disabled = true;
+
+    for (let i = 0; i < group.length; i++) {
+      btn.innerHTML = `⚡ ${i + 1}/${group.length}`;
+      try {
+        await api.sendCommand(group[i].id, "display version");
+      } catch {
+        // On continue même si un équipement échoue
+      }
     }
+
+    btn.classList.remove("is-loading");
+    btn.disabled = false;
+    btn.innerHTML = originalText;
   });
 }
